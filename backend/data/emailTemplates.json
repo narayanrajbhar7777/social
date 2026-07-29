@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tpl_email_aa4e72b3",
+    "templateName": "Daily",
+    "subject": "Daily Message",
+    "message": "Hello {Narayan},\n\nThank you for reaching out!",
+    "variables": [
+      "Name",
+      "Email"
+    ],
+    "status": "Active",
+    "createdAt": "2026-07-24T14:36:02.244Z"
+  },
+  {
+    "id": "tpl_email_01",
+    "templateName": "Welcome Onboarding Email",
+    "subject": "Welcome to GlobalTech, {Name}!",
+    "message": "<h2>Hello {Name},</h2><p>Thank you for choosing GlobalTech. We are thrilled to have you on board! If you have any questions, reach out to {Email}.</p><p>Best regards,<br/>The GlobalTech Team</p>",
+    "variables": [
+      "Name",
+      "Email"
+    ],
+    "status": "Active",
+    "createdAt": "2026-07-15T10:00:00.000Z"
+  }
+]

@@ -1,0 +1,4 @@
+2026/07/29-21:31:27.878 6848 Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Sync Data\LevelDB since it was missing.
+2026/07/29-21:31:27.910 6848 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/07/29-21:31:27.912 6848 Recovering log #3
+2026/07/29-21:31:27.913 6848 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Sync Data\LevelDB/000003.log 

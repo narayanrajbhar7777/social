@@ -1,0 +1,4 @@
+2026/07/29-21:31:32.327 4974 Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\GCM Store since it was missing.
+2026/07/29-21:31:32.336 4974 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\GCM Store/MANIFEST-000001
+2026/07/29-21:31:32.336 4974 Recovering log #3
+2026/07/29-21:31:32.337 4974 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\GCM Store/000003.log 

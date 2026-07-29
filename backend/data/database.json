@@ -1,0 +1,10 @@
+{
+  "dbType": "PostgreSQL",
+  "host": "localhost",
+  "port": 5432,
+  "databaseName": "postgres",
+  "username": "postgres",
+  "password": "admin",
+  "isConnected": true,
+  "lastTested": "2026-07-24T14:35:07.663Z"
+}

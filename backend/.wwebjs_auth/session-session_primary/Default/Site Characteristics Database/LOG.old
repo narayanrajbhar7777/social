@@ -1,0 +1,4 @@
+2026/07/29-21:31:27.891 6fcc Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Site Characteristics Database since it was missing.
+2026/07/29-21:31:27.934 6fcc Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Site Characteristics Database/MANIFEST-000001
+2026/07/29-21:31:27.938 6fcc Recovering log #3
+2026/07/29-21:31:27.946 6fcc Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Site Characteristics Database/000003.log 

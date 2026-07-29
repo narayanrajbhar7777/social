@@ -1,0 +1,4 @@
+2026/07/29-21:31:28.928 1214 Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Session Storage since it was missing.
+2026/07/29-21:31:28.957 1214 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Session Storage/MANIFEST-000001
+2026/07/29-21:31:28.960 1214 Recovering log #3
+2026/07/29-21:31:28.962 1214 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Session Storage/000003.log 

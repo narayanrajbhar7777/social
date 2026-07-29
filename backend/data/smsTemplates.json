@@ -1,0 +1,11 @@
+[
+  {
+    "id": "tpl_sms_01",
+    "templateName": "OTP Security Code",
+    "subject": "Verification Code",
+    "message": "Hi {Name}, your verification code is {OTP}. Valid for 10 minutes.",
+    "variables": ["Name", "OTP"],
+    "status": "Active",
+    "createdAt": "2026-07-10T09:00:00.000Z"
+  }
+]

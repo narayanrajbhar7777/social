@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sch_sms_01",
+    "title": "Monthly Security Reminder SMS",
+    "recipient": "+19876543210",
+    "message": "Security Alert: Remember to update your admin credentials every 30 days.",
+    "scheduleType": "Monthly",
+    "cronExpression": "0 10 1 * *",
+    "status": "Running",
+    "createdAt": "2026-07-01T10:00:00.000Z"
+  }
+]

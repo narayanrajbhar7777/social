@@ -1,0 +1,26 @@
+[
+  {
+    "id": "log_email_c02f170c",
+    "date": "2026-07-24T15:21:34.982Z",
+    "recipient": "admin01.globaltech@gmail.com",
+    "subject": "Daily Message",
+    "message": "Hello {Narayan},\n\nThank you for reaching out!\n\nThanks & Regards\nNarayan",
+    "status": "Success",
+    "errorMessage": "",
+    "retryCount": 0,
+    "schedulerName": "Daily",
+    "executionTime": "4296ms"
+  },
+  {
+    "id": "log_email_52eafcd8",
+    "date": "2026-07-24T15:21:34.289Z",
+    "recipient": "admin01.globaltech@gmail.com",
+    "subject": "Daily Message",
+    "message": "Hello {Narayan},\n\nThank you for reaching out!\n\nThanks & Regards\nNarayan",
+    "status": "Success",
+    "errorMessage": "",
+    "retryCount": 0,
+    "schedulerName": "Daily",
+    "executionTime": "4813ms"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tpl_wa_01",
+    "templateName": "WhatsApp Product Brochure",
+    "subject": "Product Catalogue",
+    "message": "Hi {Name}! 🚀 Explore our latest product catalogue and feature updates directly on WhatsApp.",
+    "variables": ["Name"],
+    "status": "Active",
+    "createdAt": "2026-07-20T16:00:00.000Z"
+  },
+  {
+    "id": "tpl_wa_02",
+    "templateName": "Order Confirmation Alert",
+    "subject": "Order Confirmed",
+    "message": "Hello {Name}, your order #{OrderID} has been confirmed and will ship shortly! Track status anytime.",
+    "variables": ["Name", "OrderID"],
+    "status": "Active",
+    "createdAt": "2026-07-22T11:20:00.000Z"
+  }
+]

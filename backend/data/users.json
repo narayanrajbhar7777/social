@@ -1,0 +1,12 @@
+[
+  {
+    "id": "usr_admin_01",
+    "name": "Global Tech Admin",
+    "email": "admin01.globaltech@gmail.com",
+    "password": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+    "role": "admin",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=250",
+    "theme": "dark",
+    "createdAt": "2026-01-01T08:00:00.000Z"
+  }
+]

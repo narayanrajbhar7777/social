@@ -1,0 +1,37 @@
+{
+  "storageMode": "DATABASE",
+  "promptedStorageModeOnLogin": true,
+  "email": {
+    "smtpHost": "smtp.gmail.com",
+    "smtpPort": 587,
+    "username": "narayanrajbhar7777@gmail.com",
+    "password": "fhla cywf juyp osgj",
+    "senderName": "GlobalTech Notifications",
+    "senderEmail": "admin01.globaltech@gmail.com",
+    "useSslTls": true
+  },
+  "sms": {
+    "providerName": "Twilio / Generic Gateway",
+    "apiUrl": "https://api.sms-gateway.com/v1/send",
+    "apiKey": "demo_api_key_84920492",
+    "senderId": "GLOBTECH"
+  },
+  "whatsapp": {
+    "status": "CONNECTED",
+    "phoneNumber": "+917309871694",
+    "sessionData": {
+      "active": true,
+      "device": "GlobalTech WhatsApp Engine"
+    },
+    "lastConnected": "2026-07-24T14:25:21.556Z",
+    "mode": "WEB",
+    "qrCode": "data:image/png;base64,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",
+    "businessApi": {
+      "accessToken": "",
+      "phoneNumberId": "",
+      "businessAccountId": "",
+      "verifyToken": "globaltech_whatsapp_verify_token",
+      "webhookUrl": "https://api.globaltech.com/api/whatsapp/webhook"
+    }
+  }
+}

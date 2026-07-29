@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sch_email_1da6523f",
+    "title": "Daily",
+    "to": [
+      "admin01.globaltech@gmail.com"
+    ],
+    "cc": [
+      "kusumgrajbhar7777@gmail.com"
+    ],
+    "bcc": [
+      "narayan7raj@gmail.com"
+    ],
+    "subject": "Daily Message",
+    "message": "Hello {Narayan},\n\nThank you for reaching out!\n\nThanks & Regards\nNarayan",
+    "attachments": [],
+    "templateId": "tpl_email_aa4e72b3",
+    "priority": "High",
+    "scheduleType": "Quick Send",
+    "cronExpression": "*/5 * * * *",
+    "startDate": "2026-07-24T15:19",
+    "endDate": "",
+    "timeZone": "UTC",
+    "status": "Completed",
+    "retryCount": 0,
+    "lastRun": "2026-07-24T15:21:34.985Z",
+    "nextRun": "Immediate",
+    "createdAt": "2026-07-24T15:21:29.452Z"
+  }
+]

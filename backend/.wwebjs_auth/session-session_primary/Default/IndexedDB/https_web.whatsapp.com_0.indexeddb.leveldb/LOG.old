@@ -1,0 +1,10 @@
+2026/07/29-21:31:29.496 6fcc Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb since it was missing.
+2026/07/29-21:31:29.524 6fcc Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/07/29-21:31:29.524 6fcc Recovering log #1033
+2026/07/29-21:31:29.527 6fcc Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/001033.log 
+2026/07/29-21:31:29.527 6fcc Delete type=2 #1032
+2026/07/29-21:31:29.528 6fcc Delete type=2 #1035
+2026/07/29-21:31:40.757 4270 Level-0 table #1035: started
+2026/07/29-21:31:40.782 4270 Level-0 table #1035: 145125 bytes OK
+2026/07/29-21:31:40.783 4270 Delete type=0 #1033
+2026/07/29-21:31:40.783 4270 Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)

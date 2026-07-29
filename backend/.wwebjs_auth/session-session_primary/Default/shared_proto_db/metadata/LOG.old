@@ -1,0 +1,4 @@
+2026/07/29-21:31:28.147 6848 Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\shared_proto_db\metadata since it was missing.
+2026/07/29-21:31:28.157 6848 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\shared_proto_db\metadata/MANIFEST-000001
+2026/07/29-21:31:28.162 6848 Recovering log #3
+2026/07/29-21:31:28.163 6848 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\shared_proto_db\metadata/000003.log 

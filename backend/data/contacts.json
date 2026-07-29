@@ -1,0 +1,24 @@
+[
+  {
+    "id": "cnt_aceccfe0",
+    "name": "Narayan Rajbhar",
+    "email": "admin01.globaltech@gmail.com",
+    "mobileNumber": "7309871694",
+    "countryCode": "+91",
+    "group": "General",
+    "status": "Active",
+    "remarks": "Admin User",
+    "createdAt": "2026-07-23T17:01:28.536Z"
+  },
+  {
+    "id": "cnt_01",
+    "name": "Kusum Rajbhar",
+    "email": "kusumgrajbhar7777@gmail.com",
+    "mobileNumber": "9026960610",
+    "countryCode": "+91",
+    "group": "Home",
+    "status": "Active",
+    "remarks": "WIfe",
+    "createdAt": "2026-07-20T10:30:00.000Z"
+  }
+]
