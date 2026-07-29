@@ -1,0 +1,32 @@
+services:
+  # Backend Docker Service
+  - type: web
+    name: social-backend
+    env: docker
+    plan: starter
+    dockerfilePath: ./backend/Dockerfile
+    disk:
+      name: backend-data
+      mountPath: /app/backend/data
+      sizeGB: 1
+    # Note: If .wwebjs_auth is in backend root, it needs persistence. 
+    # Render disks are mounted at a specific path. We map the entire backend/data to the disk.
+    # To persist .wwebjs_auth, we should configure the app to store it in /app/backend/data/.wwebjs_auth
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: AUTH_DATA_PATH
+        value: "/app/backend/data/.wwebjs_auth"
+
+  # Frontend Static Site
+  - type: web
+    name: social-frontend
+    env: static
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build"
+    staticPublishPath: ./frontend/dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://social-backend.onrender.com/api/*
+

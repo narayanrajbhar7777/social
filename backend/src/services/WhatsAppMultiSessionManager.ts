@@ -125,10 +125,10 @@ export class WhatsAppMultiSessionManager {
         await new Promise(r => setTimeout(r, 1000));
       }
 
-      const authDataPath = path.join(process.cwd(), '.wwebjs_auth');
+      const authDataPath = process.env.AUTH_DATA_PATH || path.join(process.cwd(), '.wwebjs_auth');
       await fs.ensureDir(authDataPath);
 
-      console.log(`[WhatsAppMultiSessionManager] Instantiating LocalAuth client for session: ${sessionId}...`);
+      console.log(`[WhatsAppMultiSessionManager] Instantiating LocalAuth client for session: ${sessionId} at ${authDataPath}...`);
       const client = new Client({
         authStrategy: new LocalAuth({
           clientId: sessionId,
