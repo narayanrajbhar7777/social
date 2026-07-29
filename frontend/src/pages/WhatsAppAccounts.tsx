@@ -80,6 +80,11 @@ export const WhatsAppAccounts: React.FC = () => {
   useEffect(() => {
     let timer: any;
     if (activeQrSession) {
+      // If already connected, do not poll, let the user close it or just return
+      if (activeQrSession.status === 'CONNECTED' || activeQrSession.status === 'Ready') {
+        return;
+      }
+
       timer = setInterval(async () => {
         try {
           const res = await api.get(`/whatsapp/status/${activeQrSession.sessionId}`);
@@ -88,6 +93,10 @@ export const WhatsAppAccounts: React.FC = () => {
             if (res.data.status === 'CONNECTED' || res.data.status === 'Ready') {
               toast.success(`Session ${res.data.accountName} connected successfully!`);
               fetchAccounts();
+              // Auto close the modal after a short delay so the user sees the success state
+              setTimeout(() => {
+                setActiveQrSession(null);
+              }, 2000);
             }
           }
         } catch (e) {
@@ -98,7 +107,7 @@ export const WhatsAppAccounts: React.FC = () => {
     return () => {
       if (timer) clearInterval(timer);
     };
-  }, [activeQrSession]);
+  }, [activeQrSession?.sessionId, activeQrSession?.status]);
 
   const fetchAccounts = async () => {
     try {
@@ -194,10 +203,12 @@ export const WhatsAppAccounts: React.FC = () => {
     setActiveViewTab('contacts');
     setSelectedGroupMembers(null);
     try {
-      const res = await api.get(`/whatsapp/contacts/${account.sessionId}`);
-      setContacts(res.data || []);
+      const resC = await api.get(`/whatsapp/contacts/${account.sessionId}`);
+      setContacts(resC.data || []);
+      const resG = await api.get(`/whatsapp/groups/${account.sessionId}`);
+      setGroups(resG.data || []);
     } catch (err) {
-      toast.error('Failed to fetch account contacts');
+      toast.error('Failed to fetch account data');
     }
   };
 
@@ -206,10 +217,12 @@ export const WhatsAppAccounts: React.FC = () => {
     setActiveViewTab('groups');
     setSelectedGroupMembers(null);
     try {
-      const res = await api.get(`/whatsapp/groups/${account.sessionId}`);
-      setGroups(res.data || []);
+      const resC = await api.get(`/whatsapp/contacts/${account.sessionId}`);
+      setContacts(resC.data || []);
+      const resG = await api.get(`/whatsapp/groups/${account.sessionId}`);
+      setGroups(resG.data || []);
     } catch (err) {
-      toast.error('Failed to fetch account groups');
+      toast.error('Failed to fetch account data');
     }
   };
 
@@ -597,37 +610,37 @@ export const WhatsAppAccounts: React.FC = () => {
 
             {/* Viewer Content */}
             <div className="flex-1 overflow-y-auto space-y-3 pr-1">
-              {activeViewTab === 'contacts' ? (
-                <div className="space-y-2">
-                  <div className="relative">
-                    <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-500" />
-                    <input
-                      type="text"
-                      placeholder="Search contacts by name or number..."
-                      value={searchQuery}
-                      onChange={e => setSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-100"
-                    />
-                  </div>
+              <div className="relative mb-2">
+                <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-500" />
+                <input
+                  type="text"
+                  placeholder={activeViewTab === 'contacts' ? "Search contacts by name or number..." : "Search groups by name..."}
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-100"
+                />
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2">
-                    {contacts
-                      .filter(c => (c.contactName || '').toLowerCase().includes(searchQuery.toLowerCase()) || (c.whatsappNumber || '').includes(searchQuery))
-                      .map((c, i) => (
-                        <div key={i} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-                          <p className="font-bold text-xs text-slate-100 truncate">{c.contactName}</p>
-                          <p className="font-mono text-[11px] text-emerald-400 font-semibold">{c.whatsappNumber}</p>
-                          <div className="flex items-center space-x-2 text-[10px] opacity-60">
-                            {c.isBusiness && <span className="bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded">Business</span>}
-                            <span>Updated: {new Date(c.lastUpdated).toLocaleDateString()}</span>
-                          </div>
+              {activeViewTab === 'contacts' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  {contacts
+                    .filter(c => (c.contactName || '').toLowerCase().includes(searchQuery.toLowerCase()) || (c.whatsappNumber || '').includes(searchQuery))
+                    .map((c, i) => (
+                      <div key={i} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
+                        <p className="font-bold text-xs text-slate-100 truncate">{c.contactName}</p>
+                        <p className="font-mono text-[11px] text-emerald-400 font-semibold">{c.whatsappNumber}</p>
+                        <div className="flex items-center space-x-2 text-[10px] opacity-60">
+                          {c.isBusiness && <span className="bg-blue-500/20 text-blue-300 px-1.5 py-0.5 rounded">Business</span>}
+                          <span>Updated: {new Date(c.lastUpdated).toLocaleDateString()}</span>
                         </div>
-                      ))}
-                  </div>
+                      </div>
+                    ))}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {groups.map((g, i) => (
+                  {groups
+                    .filter(g => (g.groupName || '').toLowerCase().includes(searchQuery.toLowerCase()))
+                    .map((g, i) => (
                     <div key={i} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 flex justify-between items-start">
                       <div>
                         <p className="font-bold text-xs text-slate-100">{g.groupName}</p>

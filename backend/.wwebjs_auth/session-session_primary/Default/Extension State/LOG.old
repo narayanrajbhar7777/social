@@ -1,4 +1,3 @@
-2026/07/29-21:31:28.226 6fcc Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Extension State since it was missing.
-2026/07/29-21:31:28.233 6fcc Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Extension State/MANIFEST-000001
-2026/07/29-21:31:28.235 6fcc Recovering log #3
-2026/07/29-21:31:28.236 6fcc Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Extension State/000003.log 
+2026/07/30-00:11:29.626 693c Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Extension State/MANIFEST-000001
+2026/07/30-00:11:29.626 693c Recovering log #3
+2026/07/30-00:11:29.627 693c Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Extension State/000003.log 

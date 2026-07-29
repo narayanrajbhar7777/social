@@ -1,6 +1,6 @@
-2026/07/29-21:31:27.986 1214 Creating DB D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Local Storage\leveldb since it was missing.
-2026/07/29-21:31:28.045 1214 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Local Storage\leveldb/MANIFEST-000001
-2026/07/29-21:31:28.046 1214 Recovering log #7
-2026/07/29-21:31:28.052 1214 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Local Storage\leveldb/000007.log 
-2026/07/29-21:31:28.053 1214 Delete type=2 #5
-2026/07/29-21:31:28.053 1214 Delete type=2 #8
+2026/07/30-00:11:29.539 70f0 Reusing MANIFEST D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Local Storage\leveldb/MANIFEST-000001
+2026/07/30-00:11:29.543 70f0 Recovering log #3
+2026/07/30-00:11:29.544 70f0 Reusing old log D:\deployed-application\socail\backend\.wwebjs_auth\session-session_primary\Default\Local Storage\leveldb/000003.log 
+2026/07/30-00:11:47.180 5ff8 Level-0 table #5: started
+2026/07/30-00:11:47.185 5ff8 Level-0 table #5: 20239 bytes OK
+2026/07/30-00:11:47.186 5ff8 Delete type=0 #3

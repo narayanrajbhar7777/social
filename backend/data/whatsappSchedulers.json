@@ -10,10 +10,10 @@
     "caption": "",
     "scheduleType": "Every 5 Minutes",
     "cronExpression": "*/5 * * * *",
-    "status": "Running",
+    "status": "Paused",
     "createdAt": "2026-07-27T16:21:26.511Z",
-    "lastRun": "2026-07-29T16:13:15.975Z",
-    "nextRun": "2026-07-29T16:18:15.975Z",
+    "lastRun": "2026-07-29T18:05:15.635Z",
+    "nextRun": "2026-07-29T18:10:15.635Z",
     "retryCount": 0
   },
   {
@@ -27,10 +27,10 @@
     "caption": "",
     "scheduleType": "Every 5 Minutes",
     "cronExpression": "*/5 * * * *",
-    "status": "Running",
+    "status": "Paused",
     "createdAt": "2026-07-24T15:27:26.686Z",
-    "lastRun": "2026-07-29T16:10:45.686Z",
-    "nextRun": "2026-07-29T16:15:45.686Z",
+    "lastRun": "2026-07-29T18:05:15.664Z",
+    "nextRun": "2026-07-29T18:10:15.664Z",
     "retryCount": 0
   },
   {
@@ -45,7 +45,10 @@
     "scheduleType": "Quick Send",
     "cronExpression": "*/5 * * * *",
     "status": "Completed",
-    "createdAt": "2026-07-24T15:26:24.934Z"
+    "createdAt": "2026-07-24T15:26:24.934Z",
+    "lastRun": "2026-07-29T18:11:55.688Z",
+    "nextRun": "Immediate",
+    "retryCount": 0
   },
   {
     "id": "sch_wa_92cf2820",
@@ -59,6 +62,9 @@
     "scheduleType": "Quick Send",
     "cronExpression": "*/5 * * * *",
     "status": "Completed",
-    "createdAt": "2026-07-24T14:47:47.755Z"
+    "createdAt": "2026-07-24T14:47:47.755Z",
+    "lastRun": "2026-07-29T18:13:21.854Z",
+    "nextRun": "Immediate",
+    "retryCount": 0
   }
 ]

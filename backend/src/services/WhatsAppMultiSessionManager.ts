@@ -268,10 +268,15 @@ export class WhatsAppMultiSessionManager {
 
         // Filter out contacts belonging to this session
         const otherContacts = existingContacts.filter(c => c.sessionId !== sessionId);
-        const newContactsList: WhatsAppContact[] = [];
+        const uniqueContactsMap = new Map<string, WhatsAppContact>();
 
         for (const c of rawContacts) {
-          if (!c.number) continue;
+          const userNum = c.number || c.id?.user;
+          // Skip if no number, if it's a group, or if it's an LID (Linked Device internal ID)
+          if (!userNum || c.isGroup || (c.id && c.id._serialized && (c.id._serialized.endsWith('@g.us') || c.id._serialized.endsWith('@lid')))) continue;
+
+          if (uniqueContactsMap.has(userNum)) continue;
+
           let picUrl = '';
           try {
             picUrl = await client.getProfilePicUrl(c.id._serialized) || '';
@@ -279,14 +284,14 @@ export class WhatsAppMultiSessionManager {
             // ignore pic fetch error
           }
 
-          newContactsList.push({
-            id: `wacontact_${sessionId}_${c.number}`,
+          uniqueContactsMap.set(userNum, {
+            id: `wacontact_${sessionId}_${userNum}`,
             accountId: account.id,
             sessionId,
-            contactName: c.name || c.pushname || c.number,
+            contactName: c.name || c.pushname || userNum,
             pushName: c.pushname || '',
-            whatsappNumber: `+${c.number.replace(/[^0-9]/g, '')}`,
-            countryCode: c.number.substring(0, 2),
+            whatsappNumber: `+${userNum.replace(/[^0-9]/g, '')}`,
+            countryCode: userNum.substring(0, 2),
             isBusiness: c.isBusiness || false,
             isEnterprise: c.isEnterprise || false,
             isMyContact: c.isMyContact || false,
@@ -295,12 +300,47 @@ export class WhatsAppMultiSessionManager {
           });
         }
 
+        const newContactsList = Array.from(uniqueContactsMap.values());
         totalContactsCount = newContactsList.length;
         await StorageAdapter.saveCollection('whatsappContacts', [...newContactsList, ...otherContacts]);
 
         // 2. Synchronize Groups & Members
-        const rawChats = await client.getChats();
-        const rawGroups = rawChats.filter(chat => chat.isGroup);
+        let rawChats: any[] = [];
+        try {
+          rawChats = await client.getChats();
+        } catch (e) {
+          console.warn(`[WhatsAppMultiSessionManager] getChats error:`, e);
+        }
+        
+        let rawGroups = rawChats.filter(chat => chat.isGroup || (chat.id && chat.id._serialized && chat.id._serialized.endsWith('@g.us')));
+
+        // Always check contacts for groups to ensure we don't miss any that haven't synced to chats yet
+        const groupContacts = rawContacts.filter(c => c.isGroup || (c.id && c.id._serialized && c.id._serialized.endsWith('@g.us')));
+        const existingGroupJids = new Set(rawGroups.map(g => g.id._serialized));
+
+        console.log(`[WhatsAppMultiSessionManager] Found ${rawGroups.length} groups in chats, scanning contacts for missing groups...`);
+        for (const gc of groupContacts) {
+          if (!existingGroupJids.has(gc.id._serialized)) {
+            try {
+              const chat = await client.getChatById(gc.id._serialized);
+              if (chat && (chat.isGroup || (chat.id && chat.id._serialized && chat.id._serialized.endsWith('@g.us')))) {
+                rawGroups.push(chat);
+                existingGroupJids.add(chat.id._serialized);
+              }
+            } catch (e: any) {
+              console.error(`[WhatsAppMultiSessionManager] getChatById error for ${gc.id._serialized}:`, e.message);
+              // Fallback: construct lightweight group chat object if the full chat isn't cached yet
+              rawGroups.push({
+                id: gc.id,
+                name: gc.name || gc.pushname || 'Unknown Group',
+                isGroup: true,
+                participants: [], // Cannot get members without the full chat object
+                description: 'Syncing in progress...'
+              });
+              existingGroupJids.add(gc.id._serialized);
+            }
+          }
+        }
 
         const existingGroups = await StorageAdapter.getCollection<WhatsAppGroup>('whatsappGroups');
         const otherGroups = existingGroups.filter(g => g.sessionId !== sessionId);
@@ -308,18 +348,20 @@ export class WhatsAppMultiSessionManager {
         const existingMembers = await StorageAdapter.getCollection<WhatsAppGroupMember>('whatsappGroupMembers');
         const otherMembers = existingMembers.filter(m => m.sessionId !== sessionId);
 
-        const newGroupsList: WhatsAppGroup[] = [];
-        const newMembersList: WhatsAppGroupMember[] = [];
+        const uniqueGroupsMap = new Map<string, WhatsAppGroup>();
+        const uniqueMembersMap = new Map<string, WhatsAppGroupMember>();
 
         for (const grp of rawGroups) {
           const groupJid = grp.id._serialized;
+          if (uniqueGroupsMap.has(groupJid)) continue;
+
           const groupName = grp.name || 'WhatsApp Group';
           const groupObj: any = grp;
           const participants = groupObj.participants || [];
 
           const groupId = `wagroup_${sessionId}_${groupJid.replace(/[^a-zA-Z0-9]/g, '_')}`;
 
-          newGroupsList.push({
+          uniqueGroupsMap.set(groupJid, {
             id: groupId,
             accountId: account.id,
             sessionId,
@@ -334,19 +376,25 @@ export class WhatsAppMultiSessionManager {
 
           for (const p of participants) {
             const num = p.id?.user || '';
-            newMembersList.push({
-              id: `wamember_${groupId}_${num}`,
-              groupId,
-              accountId: account.id,
-              sessionId,
-              memberName: num,
-              mobileNumber: num.startsWith('+') ? num : `+${num}`,
-              isAdmin: p.isAdmin || false,
-              isSuperAdmin: p.isSuperAdmin || false,
-              isMe: p.id?._serialized === client.info?.wid?._serialized
-            });
+            const memberId = `wamember_${groupId}_${num}`;
+            if (!uniqueMembersMap.has(memberId)) {
+              uniqueMembersMap.set(memberId, {
+                id: memberId,
+                groupId,
+                accountId: account.id,
+                sessionId,
+                memberName: num,
+                mobileNumber: num.startsWith('+') ? num : `+${num}`,
+                isAdmin: p.isAdmin || false,
+                isSuperAdmin: p.isSuperAdmin || false,
+                isMe: p.id?._serialized === client.info?.wid?._serialized
+              });
+            }
           }
         }
+
+        const newGroupsList = Array.from(uniqueGroupsMap.values());
+        const newMembersList = Array.from(uniqueMembersMap.values());
 
         totalGroupsCount = newGroupsList.length;
         await StorageAdapter.saveCollection('whatsappGroups', [...newGroupsList, ...otherGroups]);
