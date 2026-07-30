@@ -45,6 +45,15 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'UP', service: 'Email & WhatsApp Scheduler Engine', timestamp: new Date() });
 });
 
+// Serve frontend static files
+const frontendPath = path.join(__dirname, '../../frontend/dist');
+app.use(express.static(frontendPath));
+
+// Fallback to React Router for all other routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
 // Start Scheduler Engine & Server
 app.listen(Number(PORT), '0.0.0.0', () => {
   console.log(`=======================================================`);
